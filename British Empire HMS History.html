@@ -1,0 +1,2020 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Empire Era ✨ a low-key British Empire thing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=DM+Sans:opsz,wght@9..40,300..700&family=Caveat:wght@400..700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink: #FFD6E2;
+    --pink-deep: #F4A8C0;
+    --lilac: #E2D1F2;
+    --mint: #D4F1DF;
+    --cream: #FFF6EA;
+    --peach: #FFE4D0;
+    --plum: #3A1B47;
+    --plum-soft: #5A3A6B;
+    --rose-ink: #6B2E4F;
+    --gold: #E8C547;
+    --sage: #B8D4C2;
+    --slime: #A8E6CF;
+    --bg-gradient: linear-gradient(135deg, #FFE4EC 0%, #E8D5F2 45%, #D4F4E2 100%);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    min-height: 100vh;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--rose-ink);
+    background: var(--bg-gradient);
+    background-attachment: fixed;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: 
+      radial-gradient(circle at 15% 20%, rgba(255, 214, 226, 0.5) 0%, transparent 30%),
+      radial-gradient(circle at 85% 60%, rgba(226, 209, 242, 0.4) 0%, transparent 35%),
+      radial-gradient(circle at 50% 90%, rgba(212, 241, 223, 0.4) 0%, transparent 40%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .sparkle-bg {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .sparkle-bg span {
+    position: absolute;
+    font-size: 18px;
+    opacity: 0.4;
+    animation: twinkle 4s ease-in-out infinite;
+  }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.2; transform: scale(0.8); }
+    50% { opacity: 0.6; transform: scale(1.1); }
+  }
+
+  #app {
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    padding: 20px 24px 140px;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  /* ---------- NAVBAR ---------- */
+  .navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 18px;
+    background: rgba(255, 255, 255, 0.5);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-radius: 28px;
+    margin-bottom: 24px;
+    border: 1.5px solid rgba(255, 255, 255, 0.8);
+    box-shadow: 0 8px 24px rgba(244, 168, 192, 0.12);
+  }
+
+  .nav-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-style: italic;
+    font-size: 22px;
+    color: var(--plum);
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .nav-title-accent {
+    font-family: 'Caveat', cursive;
+    font-weight: 600;
+    font-size: 20px;
+    color: var(--pink-deep);
+    transform: rotate(-4deg);
+    display: inline-block;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 8px;
+  }
+
+  .nav-btn {
+    background: rgba(255, 255, 255, 0.8);
+    border: none;
+    padding: 10px 16px;
+    border-radius: 20px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    font-size: 14px;
+    color: var(--plum-soft);
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .nav-btn:hover {
+    background: var(--pink);
+    transform: translateY(-1px);
+  }
+
+  .nav-btn.active {
+    background: var(--plum);
+    color: var(--cream);
+  }
+
+  /* ---------- VIBES BAR ---------- */
+  .vibes-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--plum-soft);
+  }
+
+  .vibes-bar {
+    width: 100px;
+    height: 14px;
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+    border: 1.5px solid rgba(244, 168, 192, 0.4);
+  }
+
+  .vibes-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--pink-deep) 0%, var(--lilac) 50%, var(--slime) 100%);
+    border-radius: 10px;
+    transition: width 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+  }
+
+  .vibes-fill::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 4px;
+    right: 4px;
+    height: 3px;
+    background: rgba(255, 255, 255, 0.6);
+    border-radius: 10px;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    text-align: center;
+    padding: 40px 20px 30px;
+    position: relative;
+  }
+
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-style: italic;
+    font-size: clamp(40px, 8vw, 72px);
+    color: var(--plum);
+    line-height: 1;
+    letter-spacing: -0.04em;
+    margin-bottom: 8px;
+  }
+
+  .hero h1 span {
+    font-weight: 700;
+    font-style: normal;
+    background: linear-gradient(120deg, var(--pink-deep) 0%, var(--plum) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .hero h1 em {
+    font-family: 'Caveat', cursive;
+    font-style: normal;
+    font-size: 0.7em;
+    color: var(--pink-deep);
+    display: block;
+    transform: rotate(-3deg);
+    margin-top: 8px;
+  }
+
+  .hero-sub {
+    font-size: 17px;
+    color: var(--plum-soft);
+    max-width: 500px;
+    margin: 20px auto 0;
+    line-height: 1.5;
+  }
+
+  .kitten-intro {
+    background: rgba(255, 255, 255, 0.75);
+    border-radius: 32px;
+    padding: 28px 26px;
+    margin: 24px auto;
+    max-width: 560px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    border: 2px solid rgba(255, 214, 226, 0.6);
+    box-shadow: 0 10px 30px rgba(244, 168, 192, 0.15);
+    position: relative;
+  }
+
+  .kitten-intro .speech {
+    flex: 1;
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--plum);
+  }
+
+  .kitten-intro .speech .tiny {
+    font-family: 'Caveat', cursive;
+    font-size: 18px;
+    color: var(--pink-deep);
+    display: block;
+    margin-top: 6px;
+  }
+
+  .kitten-svg-wrap {
+    flex-shrink: 0;
+    width: 110px;
+    height: 110px;
+    filter: drop-shadow(0 6px 12px rgba(244, 168, 192, 0.3));
+  }
+
+  /* ---------- TOPIC GRID ---------- */
+  .topic-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 18px;
+    margin-top: 36px;
+  }
+
+  .topic-card {
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 28px;
+    padding: 24px 22px;
+    cursor: pointer;
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s;
+    border: 2px solid rgba(255, 255, 255, 0.9);
+    position: relative;
+    overflow: hidden;
+    min-height: 180px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .topic-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--card-tint, var(--pink)) 0%, transparent 60%);
+    opacity: 0.55;
+    pointer-events: none;
+  }
+
+  .topic-card > * { position: relative; z-index: 1; }
+
+  .topic-card:hover {
+    transform: translateY(-4px) rotate(-0.5deg);
+    box-shadow: 0 20px 40px rgba(244, 168, 192, 0.2);
+  }
+
+  .topic-num {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-style: italic;
+    font-size: 42px;
+    color: var(--card-accent, var(--pink-deep));
+    line-height: 1;
+    opacity: 0.85;
+  }
+
+  .topic-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 22px;
+    color: var(--plum);
+    line-height: 1.15;
+    margin-bottom: 6px;
+    letter-spacing: -0.01em;
+  }
+
+  .topic-desc {
+    font-size: 14px;
+    color: var(--plum-soft);
+    line-height: 1.4;
+    margin-bottom: 8px;
+  }
+
+  .topic-status {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--plum-soft);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 12px;
+  }
+
+  .status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--plum-soft);
+    opacity: 0.4;
+  }
+
+  .status-dot.done {
+    background: var(--slime);
+    opacity: 1;
+    box-shadow: 0 0 0 3px rgba(168, 230, 207, 0.4);
+  }
+
+  .status-dot.started {
+    background: var(--gold);
+    opacity: 1;
+  }
+
+  /* ---------- TOPIC VIEW ---------- */
+  .topic-view {
+    animation: fadeUp 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .topic-header {
+    background: rgba(255, 255, 255, 0.75);
+    border-radius: 32px;
+    padding: 30px 28px;
+    margin-bottom: 24px;
+    border: 2px solid rgba(255, 255, 255, 0.9);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .topic-header::before {
+    content: '';
+    position: absolute;
+    top: -50px;
+    right: -50px;
+    width: 180px;
+    height: 180px;
+    background: var(--card-tint, var(--pink));
+    border-radius: 50%;
+    opacity: 0.4;
+    filter: blur(20px);
+  }
+
+  .topic-header > * { position: relative; }
+
+  .topic-label {
+    font-family: 'Caveat', cursive;
+    font-size: 22px;
+    color: var(--card-accent, var(--pink-deep));
+    transform: rotate(-2deg);
+    display: inline-block;
+    margin-bottom: 4px;
+  }
+
+  .topic-heading {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: clamp(28px, 5vw, 44px);
+    color: var(--plum);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 14px;
+  }
+
+  .topic-heading em {
+    font-style: italic;
+    font-weight: 300;
+  }
+
+  .topic-intro {
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--plum-soft);
+    max-width: 600px;
+  }
+
+  .section-label {
+    font-family: 'Caveat', cursive;
+    font-size: 22px;
+    color: var(--pink-deep);
+    transform: rotate(-2deg);
+    display: inline-block;
+    margin: 28px 0 14px;
+  }
+
+  /* ---------- FACT CARDS ---------- */
+  .fact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+
+  .fact-card {
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 22px;
+    padding: 20px 22px;
+    border: 1.5px solid rgba(255, 255, 255, 0.9);
+    transition: all 0.3s;
+    cursor: pointer;
+    position: relative;
+  }
+
+  .fact-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(244, 168, 192, 0.18);
+  }
+
+  .fact-card.tapped {
+    background: linear-gradient(135deg, rgba(255, 214, 226, 0.4), rgba(255, 255, 255, 0.9));
+  }
+
+  .fact-label {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--pink-deep);
+    margin-bottom: 6px;
+    font-weight: 500;
+  }
+
+  .fact-text {
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--plum);
+  }
+
+  .fact-text strong {
+    color: var(--plum);
+    background: linear-gradient(120deg, transparent 0%, transparent 30%, var(--gold) 30%, var(--gold) 90%, transparent 90%);
+    padding: 0 2px;
+    font-weight: 600;
+  }
+
+  /* ---------- INTERACTIVE BOXES ---------- */
+  .interactive-box {
+    background: linear-gradient(135deg, rgba(226, 209, 242, 0.45), rgba(255, 214, 226, 0.45));
+    border-radius: 28px;
+    padding: 28px 26px;
+    margin: 20px 0;
+    border: 2px solid rgba(255, 255, 255, 0.9);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .interactive-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-style: italic;
+    font-size: 22px;
+    color: var(--plum);
+    margin-bottom: 6px;
+  }
+
+  .interactive-sub {
+    font-size: 14px;
+    color: var(--plum-soft);
+    margin-bottom: 20px;
+    line-height: 1.5;
+  }
+
+  .qf-item {
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 18px;
+    padding: 16px 18px;
+    margin-bottom: 12px;
+    transition: all 0.3s;
+  }
+
+  .qf-question {
+    font-size: 15px;
+    color: var(--plum);
+    margin-bottom: 12px;
+    line-height: 1.4;
+  }
+
+  .qf-options {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .qf-btn {
+    background: rgba(255, 255, 255, 0.9);
+    border: 2px solid rgba(244, 168, 192, 0.4);
+    border-radius: 16px;
+    padding: 10px 18px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    font-size: 14px;
+    color: var(--plum);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .qf-btn:hover {
+    background: var(--pink);
+    transform: scale(1.03);
+  }
+
+  .qf-btn.right {
+    background: var(--slime);
+    border-color: var(--slime);
+    color: var(--plum);
+  }
+
+  .qf-btn.wrong {
+    background: var(--peach);
+    border-color: var(--peach);
+    color: var(--plum);
+    opacity: 0.7;
+  }
+
+  .qf-feedback {
+    margin-top: 10px;
+    padding: 10px 14px;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 14px;
+    font-size: 13px;
+    color: var(--plum-soft);
+    line-height: 1.4;
+    display: none;
+  }
+
+  .qf-feedback.show { display: block; animation: fadeUp 0.3s; }
+
+  /* ---------- DRAMA BOX ---------- */
+  .drama-box {
+    background: linear-gradient(135deg, var(--plum) 0%, var(--plum-soft) 100%);
+    color: var(--cream);
+    border-radius: 28px;
+    padding: 28px 26px;
+    margin: 20px 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .drama-box::before {
+    content: '';
+    position: absolute;
+    top: -80px;
+    right: -80px;
+    width: 220px;
+    height: 220px;
+    background: radial-gradient(circle, rgba(232, 197, 71, 0.25) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .drama-tag {
+    font-family: 'Caveat', cursive;
+    font-size: 22px;
+    color: var(--gold);
+    display: inline-block;
+    transform: rotate(-3deg);
+    margin-bottom: 8px;
+  }
+
+  .drama-prompt {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 20px;
+    line-height: 1.4;
+    font-weight: 400;
+    position: relative;
+  }
+
+  .drama-sub {
+    font-size: 14px;
+    color: rgba(255, 246, 234, 0.85);
+    margin-top: 12px;
+    line-height: 1.5;
+  }
+
+  /* ---------- HOT TAKE ---------- */
+  .hot-take {
+    background: var(--cream);
+    border-radius: 24px;
+    padding: 22px 24px;
+    margin: 20px 0;
+    border-left: 6px solid var(--gold);
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--plum);
+    font-style: italic;
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+  }
+
+  .hot-take-label {
+    font-family: 'Caveat', cursive;
+    font-style: normal;
+    font-size: 20px;
+    color: var(--pink-deep);
+    display: block;
+    margin-bottom: 4px;
+    font-weight: 600;
+  }
+
+  /* ---------- OPINION SLIDER ---------- */
+  .opinion-zone {
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 20px;
+    padding: 14px;
+    margin-bottom: 12px;
+    min-height: 60px;
+    border: 2px dashed rgba(244, 168, 192, 0.5);
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    transition: all 0.3s;
+  }
+
+  .opinion-zone.hover {
+    background: var(--pink);
+    border-color: var(--pink-deep);
+  }
+
+  .opinion-zone-label {
+    font-family: 'Caveat', cursive;
+    font-size: 18px;
+    color: var(--plum-soft);
+    margin-right: 8px;
+  }
+
+  .opinion-chip {
+    background: var(--lilac);
+    border: none;
+    border-radius: 14px;
+    padding: 10px 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    color: var(--plum);
+    cursor: pointer;
+    transition: all 0.2s;
+    max-width: 100%;
+    text-align: left;
+    line-height: 1.3;
+  }
+
+  .opinion-chip:hover { transform: scale(1.03); background: var(--pink); }
+
+  .opinion-pool {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  /* ---------- MATCH PAIRS ---------- */
+  .match-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+
+  .match-col {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .match-col h4 {
+    font-family: 'Caveat', cursive;
+    font-size: 20px;
+    color: var(--pink-deep);
+    margin-bottom: 6px;
+  }
+
+  .match-item {
+    background: rgba(255, 255, 255, 0.9);
+    border: 2px solid transparent;
+    border-radius: 16px;
+    padding: 14px 16px;
+    cursor: pointer;
+    font-size: 14px;
+    color: var(--plum);
+    transition: all 0.2s;
+    text-align: left;
+    line-height: 1.4;
+  }
+
+  .match-item.selected {
+    border-color: var(--pink-deep);
+    background: var(--pink);
+    transform: scale(1.02);
+  }
+
+  .match-item.matched {
+    background: var(--slime);
+    border-color: var(--slime);
+    cursor: default;
+    opacity: 0.75;
+  }
+
+  /* ---------- REVEAL CARD ---------- */
+  .reveal-card {
+    background: linear-gradient(135deg, var(--pink) 0%, var(--lilac) 100%);
+    border-radius: 22px;
+    padding: 24px 22px;
+    margin-bottom: 12px;
+    cursor: pointer;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .reveal-card:hover { transform: translateY(-2px); }
+
+  .reveal-card.open { background: linear-gradient(135deg, var(--slime) 0%, var(--mint) 100%); }
+
+  .reveal-q {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 17px;
+    color: var(--plum);
+    margin-bottom: 8px;
+  }
+
+  .reveal-hint {
+    font-size: 12px;
+    color: var(--plum-soft);
+    font-family: 'Caveat', cursive;
+    font-size: 16px;
+  }
+
+  .reveal-a {
+    display: none;
+    margin-top: 10px;
+    padding-top: 12px;
+    border-top: 1.5px dashed rgba(58, 27, 71, 0.2);
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--plum);
+  }
+
+  .reveal-card.open .reveal-a { display: block; animation: fadeUp 0.3s; }
+  .reveal-card.open .reveal-hint { display: none; }
+
+  /* ---------- KITTEN REWARD ---------- */
+  .kitten-reward {
+    background: linear-gradient(135deg, rgba(255, 214, 226, 0.8), rgba(226, 209, 242, 0.7));
+    border-radius: 32px;
+    padding: 30px 28px;
+    margin-top: 24px;
+    text-align: center;
+    border: 2px solid rgba(255, 255, 255, 0.9);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .kitten-reward.locked { opacity: 0.75; }
+
+  .reward-sparkles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .reward-sparkles span {
+    position: absolute;
+    color: var(--gold);
+    font-size: 20px;
+  }
+
+  .kitten-reward-svg {
+    width: 140px;
+    height: 140px;
+    margin: 0 auto 14px;
+    filter: drop-shadow(0 8px 20px rgba(244, 168, 192, 0.35));
+    transition: all 0.5s;
+  }
+
+  .kitten-reward.locked .kitten-reward-svg { filter: grayscale(0.7) opacity(0.5); }
+
+  .reward-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-style: italic;
+    font-size: 28px;
+    color: var(--plum);
+    margin-bottom: 6px;
+  }
+
+  .reward-name {
+    font-family: 'Caveat', cursive;
+    font-size: 28px;
+    color: var(--pink-deep);
+    display: block;
+    font-weight: 700;
+  }
+
+  .reward-text {
+    font-size: 15px;
+    color: var(--plum-soft);
+    line-height: 1.5;
+    max-width: 420px;
+    margin: 10px auto 0;
+  }
+
+  .reward-unlock-btn {
+    background: var(--plum);
+    color: var(--cream);
+    border: none;
+    padding: 14px 28px;
+    border-radius: 20px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    cursor: pointer;
+    margin-top: 16px;
+    transition: all 0.2s;
+  }
+
+  .reward-unlock-btn:hover { background: var(--plum-soft); transform: scale(1.03); }
+  .reward-unlock-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  /* ---------- BACK/NAV BUTTONS ---------- */
+  .back-btn {
+    background: rgba(255, 255, 255, 0.85);
+    border: none;
+    padding: 12px 20px;
+    border-radius: 20px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    font-size: 14px;
+    color: var(--plum);
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 20px;
+  }
+
+  .back-btn:hover { background: var(--pink); }
+
+  /* ---------- COLLECTION VIEW ---------- */
+  .collection-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 18px;
+    margin-top: 24px;
+  }
+
+  .collection-card {
+    background: rgba(255, 255, 255, 0.75);
+    border-radius: 28px;
+    padding: 20px 16px;
+    text-align: center;
+    border: 2px solid rgba(255, 255, 255, 0.9);
+    transition: all 0.3s;
+  }
+
+  .collection-card.has { border-color: var(--slime); }
+
+  .collection-card:hover { transform: translateY(-3px); }
+
+  .collection-card .kitten-svg-wrap {
+    width: 90px;
+    height: 90px;
+    margin: 0 auto 10px;
+  }
+
+  .collection-card.locked .kitten-svg-wrap { filter: grayscale(0.7) opacity(0.3); }
+
+  .collection-name {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 18px;
+    color: var(--plum);
+  }
+
+  .collection-desc {
+    font-size: 12px;
+    color: var(--plum-soft);
+    margin-top: 4px;
+    font-style: italic;
+  }
+
+  /* ---------- COMPANION KITTEN (floating) ---------- */
+  .companion {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 90px;
+    height: 90px;
+    z-index: 10;
+    cursor: pointer;
+    transition: transform 0.3s;
+    filter: drop-shadow(0 8px 18px rgba(244, 168, 192, 0.35));
+  }
+
+  .companion:hover { transform: scale(1.08) rotate(-3deg); }
+
+  .companion-tip {
+    position: fixed;
+    bottom: 120px;
+    right: 24px;
+    background: var(--cream);
+    border-radius: 20px;
+    padding: 14px 18px;
+    max-width: 260px;
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--plum);
+    box-shadow: 0 10px 30px rgba(58, 27, 71, 0.15);
+    z-index: 11;
+    transform: translateY(10px);
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.3s;
+  }
+
+  .companion-tip.show { transform: translateY(0); opacity: 1; pointer-events: auto; }
+
+  .companion-tip::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    right: 30px;
+    width: 20px;
+    height: 20px;
+    background: var(--cream);
+    transform: rotate(45deg);
+  }
+
+  .companion-tip button {
+    background: var(--pink);
+    border: none;
+    padding: 6px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    margin-top: 8px;
+    cursor: pointer;
+    color: var(--plum);
+    font-family: inherit;
+    font-weight: 500;
+  }
+
+  /* ---------- CELEBRATION ---------- */
+  .celebrate-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(58, 27, 71, 0.5);
+    backdrop-filter: blur(8px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    animation: fadeUp 0.3s;
+  }
+
+  .celebrate-overlay.show { display: flex; }
+
+  .celebrate-box {
+    background: linear-gradient(135deg, var(--cream) 0%, var(--pink) 100%);
+    border-radius: 32px;
+    padding: 36px 32px;
+    max-width: 400px;
+    text-align: center;
+    box-shadow: 0 30px 60px rgba(58, 27, 71, 0.3);
+    position: relative;
+    overflow: hidden;
+    animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  @keyframes popIn {
+    from { transform: scale(0.7); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  .celebrate-box .kitten-svg-wrap {
+    width: 130px;
+    height: 130px;
+    margin: 0 auto 16px;
+  }
+
+  .celebrate-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-style: italic;
+    font-size: 28px;
+    color: var(--plum);
+    margin-bottom: 6px;
+  }
+
+  .celebrate-name {
+    font-family: 'Caveat', cursive;
+    font-size: 32px;
+    color: var(--pink-deep);
+    font-weight: 700;
+    display: block;
+    margin-bottom: 10px;
+  }
+
+  .celebrate-text {
+    font-size: 15px;
+    color: var(--plum-soft);
+    line-height: 1.5;
+    margin-bottom: 16px;
+  }
+
+  .celebrate-btn {
+    background: var(--plum);
+    color: var(--cream);
+    border: none;
+    padding: 12px 24px;
+    border-radius: 20px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+  }
+
+  /* ---------- FOOTER NOTE ---------- */
+  .footer-note {
+    text-align: center;
+    font-size: 13px;
+    color: var(--plum-soft);
+    margin-top: 40px;
+    font-family: 'Caveat', cursive;
+    font-size: 18px;
+    opacity: 0.7;
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 600px) {
+    #app { padding: 16px 16px 140px; }
+    .navbar { padding: 10px 14px; border-radius: 22px; flex-wrap: wrap; gap: 10px; }
+    .nav-title { font-size: 18px; }
+    .nav-links { gap: 6px; }
+    .nav-btn { padding: 8px 12px; font-size: 13px; }
+    .kitten-intro { flex-direction: column; text-align: center; padding: 22px 20px; }
+    .match-grid { grid-template-columns: 1fr; }
+    .companion { width: 70px; height: 70px; }
+    .companion-tip { bottom: 100px; right: 16px; max-width: calc(100vw - 100px); }
+  }
+
+  /* Confetti */
+  @keyframes fall {
+    0% { transform: translateY(-20vh) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(120vh) rotate(720deg); opacity: 0; }
+  }
+  .confetti {
+    position: fixed;
+    top: 0;
+    width: 10px;
+    height: 14px;
+    z-index: 99;
+    pointer-events: none;
+    animation: fall linear forwards;
+  }
+
+  /* Topic tints via class */
+  .tint-1 { --card-tint: #FFD6E2; --card-accent: #F4A8C0; }
+  .tint-2 { --card-tint: #E2D1F2; --card-accent: #A07CC4; }
+  .tint-3 { --card-tint: #FFE4D0; --card-accent: #E89B73; }
+  .tint-4 { --card-tint: #D4F1DF; --card-accent: #5FAE86; }
+  .tint-5 { --card-tint: #F4D4E8; --card-accent: #C86FA8; }
+  .tint-6 { --card-tint: #DDE8F5; --card-accent: #7A9BC0; }
+</style>
+</head>
+<body>
+
+<div class="sparkle-bg" id="sparkles"></div>
+
+<div id="app"></div>
+
+<!-- Celebration overlay -->
+<div class="celebrate-overlay" id="celebrate">
+  <div class="celebrate-box">
+    <div class="kitten-svg-wrap" id="celebrateKitten"></div>
+    <div class="celebrate-title">new friend unlocked</div>
+    <span class="celebrate-name" id="celebrateName"></span>
+    <div class="celebrate-text" id="celebrateText"></div>
+    <button class="celebrate-btn" onclick="closeCelebrate()">aww thanks</button>
+  </div>
+</div>
+
+<!-- Companion kitten -->
+<div class="companion" id="companion" onclick="toggleTip()">
+  <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="mGrad" cx="50%" cy="40%" r="60%">
+        <stop offset="0%" stop-color="#FFFFFF"/>
+        <stop offset="100%" stop-color="#F5E6D8"/>
+      </radialGradient>
+    </defs>
+    <ellipse cx="50" cy="72" rx="30" ry="20" fill="url(#mGrad)"/>
+    <circle cx="50" cy="48" r="24" fill="url(#mGrad)"/>
+    <polygon points="30,36 36,18 44,38" fill="url(#mGrad)"/>
+    <polygon points="70,36 64,18 56,38" fill="url(#mGrad)"/>
+    <polygon points="33,33 37,22 41,35" fill="#FFD6E2"/>
+    <polygon points="67,33 63,22 59,35" fill="#FFD6E2"/>
+    <ellipse cx="42" cy="48" rx="3.5" ry="5" fill="#3A1B47"/>
+    <ellipse cx="58" cy="48" rx="3.5" ry="5" fill="#3A1B47"/>
+    <circle cx="43" cy="46" r="1.2" fill="#FFFFFF"/>
+    <circle cx="59" cy="46" r="1.2" fill="#FFFFFF"/>
+    <path d="M47 56 L53 56 L50 59 Z" fill="#F4A8C0"/>
+    <path d="M50 59 Q45 62 43 59" stroke="#3A1B47" stroke-width="1" fill="none" stroke-linecap="round"/>
+    <path d="M50 59 Q55 62 57 59" stroke="#3A1B47" stroke-width="1" fill="none" stroke-linecap="round"/>
+    <circle cx="34" cy="55" r="3" fill="#FFD6E2" opacity="0.6"/>
+    <circle cx="66" cy="55" r="3" fill="#FFD6E2" opacity="0.6"/>
+  </svg>
+</div>
+
+<div class="companion-tip" id="tip">
+  <div id="tipText">Hi! I'm Marshmallow. Take your time, tap anything that looks interesting. No rules.</div>
+  <button onclick="hideTip()">ok ✨</button>
+</div>
+
+<script>
+  // -----------------------------
+  // STATE
+  // -----------------------------
+  const state = {
+    visited: new Set(),
+    completed: new Set(),
+    kittens: new Set(),
+    vibes: 0,
+    currentView: 'home'
+  };
+
+  async function loadState() {
+    try {
+      if (window.storage) {
+        const v = await window.storage.get('bpe_visited').catch(() => null);
+        const c = await window.storage.get('bpe_completed').catch(() => null);
+        const k = await window.storage.get('bpe_kittens').catch(() => null);
+        const vb = await window.storage.get('bpe_vibes').catch(() => null);
+        if (v && v.value) state.visited = new Set(JSON.parse(v.value));
+        if (c && c.value) state.completed = new Set(JSON.parse(c.value));
+        if (k && k.value) state.kittens = new Set(JSON.parse(k.value));
+        if (vb && vb.value) state.vibes = parseInt(vb.value) || 0;
+      }
+    } catch (e) {}
+  }
+
+  async function saveState() {
+    try {
+      if (window.storage) {
+        await window.storage.set('bpe_visited', JSON.stringify([...state.visited]));
+        await window.storage.set('bpe_completed', JSON.stringify([...state.completed]));
+        await window.storage.set('bpe_kittens', JSON.stringify([...state.kittens]));
+        await window.storage.set('bpe_vibes', String(state.vibes));
+      }
+    } catch (e) {}
+  }
+
+  function bumpVibes(amount) {
+    state.vibes = Math.min(100, state.vibes + amount);
+    saveState();
+    updateVibes();
+  }
+
+  function updateVibes() {
+    const fill = document.querySelector('.vibes-fill');
+    if (fill) fill.style.width = state.vibes + '%';
+    const lbl = document.querySelector('.vibes-label');
+    if (lbl) lbl.textContent = state.vibes + '/100';
+  }
+
+  // -----------------------------
+  // KITTEN SVG GENERATOR
+  // -----------------------------
+  function kittenSVG(id, bodyColor, tipColor, eyeColor = '#3A1B47') {
+    return `
+    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="g${id}" cx="50%" cy="40%" r="60%">
+          <stop offset="0%" stop-color="${bodyColor}" stop-opacity="1"/>
+          <stop offset="100%" stop-color="${tipColor}" stop-opacity="1"/>
+        </radialGradient>
+      </defs>
+      <ellipse cx="50" cy="72" rx="30" ry="20" fill="url(#g${id})"/>
+      <circle cx="50" cy="48" r="24" fill="url(#g${id})"/>
+      <polygon points="30,36 36,18 44,38" fill="${tipColor}"/>
+      <polygon points="70,36 64,18 56,38" fill="${tipColor}"/>
+      <polygon points="33,33 37,22 41,35" fill="#FFD6E2"/>
+      <polygon points="67,33 63,22 59,35" fill="#FFD6E2"/>
+      <ellipse cx="42" cy="48" rx="3.5" ry="5" fill="${eyeColor}"/>
+      <ellipse cx="58" cy="48" rx="3.5" ry="5" fill="${eyeColor}"/>
+      <circle cx="43" cy="46" r="1.2" fill="#FFFFFF"/>
+      <circle cx="59" cy="46" r="1.2" fill="#FFFFFF"/>
+      <path d="M47 56 L53 56 L50 59 Z" fill="#F4A8C0"/>
+      <path d="M50 59 Q45 62 43 59" stroke="${eyeColor}" stroke-width="1" fill="none" stroke-linecap="round"/>
+      <path d="M50 59 Q55 62 57 59" stroke="${eyeColor}" stroke-width="1" fill="none" stroke-linecap="round"/>
+      <circle cx="34" cy="55" r="3" fill="#FFD6E2" opacity="0.6"/>
+      <circle cx="66" cy="55" r="3" fill="#FFD6E2" opacity="0.6"/>
+    </svg>`;
+  }
+
+  const kittens = {
+    biscuit: { name: 'Biscuit', desc: 'the warm caramel queen', body: '#F5E0C3', tip: '#D4A574' },
+    noodle: { name: 'Noodle', desc: 'silver & sleepy', body: '#E8E4E0', tip: '#B8B0A8' },
+    pepper: { name: 'Pepper', desc: 'dark points, sweet vibes', body: '#EAE2D4', tip: '#6B5B4B' },
+    miso: { name: 'Miso', desc: 'tortie chaos kitten', body: '#F4D8B8', tip: '#B87A52' },
+    clover: { name: 'Clover', desc: 'the ginger icon', body: '#FFD9B0', tip: '#E89B5F' },
+    cloud: { name: 'Cloud', desc: 'pure white, blue-eyed', body: '#FFFFFF', tip: '#E8E0DD', eyes: '#4A6B8F' }
+  };
+
+  // -----------------------------
+  // TOPIC DATA
+  // -----------------------------
+  const topics = [
+    {
+      id: 'one',
+      num: '01',
+      tint: 'tint-1',
+      label: 'empire 101',
+      title: 'So what IS an empire?',
+      description: 'the vibe, the concept, why it matters',
+      intro: "Before we even get to Britain specifically, let's talk about what an empire actually is. Because when you really think about it, the whole concept is kind of unhinged.",
+      kitten: 'biscuit',
+      facts: [
+        { label: 'the basics', text: 'An empire is when one country controls lots of other lands and peoples. The country doing the controlling is called the <strong>mother country</strong>.' },
+        { label: 'vocab drop', text: 'A land or country ruled by the mother country is called a <strong>colony</strong>. Colonies don\'t get to make their own rules, which is usually the main problem.' },
+        { label: 'not a new idea', text: 'Empires have existed for <strong>thousands of years</strong>. The Romans, the Mongols, the Ottomans, the Aztecs, the Inca, the Mughals, the Qing, the Persians. Britain was pretty late to the empire party.' },
+        { label: 'why bother?', text: 'Countries wanted empires for four main reasons: <strong>money</strong> (trade and raw materials), <strong>power</strong> (more land, bigger army), <strong>prestige</strong> (showing off), and sometimes <strong>religion</strong> (spreading their faith).' }
+      ],
+      interactive: {
+        type: 'quickfire',
+        title: 'four quick ones, true or false',
+        sub: "no stress, no timer, no right-answer energy. just tap what you think",
+        questions: [
+          { q: 'An empire is one country ruling over other lands and peoples.', right: true, feedback: 'Yep exactly. Simple enough definition.' },
+          { q: 'Britain was the only country ever to have an empire.', right: false, feedback: "Nope! Loads of empires came before Britain's. Romans, Mongols, Ottomans, Mughals. Britain's was the biggest but far from the first." },
+          { q: 'A colony is basically the same thing as an independent country.', right: false, feedback: "Not quite. A colony is controlled by the mother country, so it doesn't get to make its own rules. That's the key difference." },
+          { q: 'Countries wanted empires mostly for the money.', right: true, feedback: 'Money was usually the main motive, yes. Raw materials, trade goods, cheap labour. Power and prestige came with it.' }
+        ]
+      },
+      drama: {
+        tag: 'the drama of it all',
+        prompt: '"Hi, we live here now." That\'s basically colonisation in one sentence. Imagine sailing across the ocean, spotting a place that already has people living there, and deciding it\'s yours now. The audacity.',
+        sub: "Drama prompt: in your best serious documentary voice, explain what colonisation is to an imaginary audience of confused kittens."
+      },
+      hotTake: "An empire isn't just a map thing. It's thousands of individual decisions by specific people to take things that weren't theirs. Keep that in mind when we get to the details."
+    },
+    {
+      id: 'two',
+      num: '02',
+      tint: 'tint-2',
+      label: 'the beginnings',
+      title: 'Queen Elizabeth starts something',
+      description: '1500s to 1770s · pirates, colonies, and the East India Company',
+      intro: "Flashback: 1500s. Spain is disgustingly rich from raiding South America. England is vibing on a damp island. Queen Elizabeth I looks at Spain's gold and goes: I want that.",
+      kitten: 'noodle',
+      facts: [
+        { label: '1585 · the Roanoke mystery', text: 'Sir Walter Raleigh drops 115 English settlers in Roanoke, Virginia. Three years later a supply ship returns. Every. single. person. is GONE. The only clue is the word <strong>"CROATOAN"</strong> carved into a tree. Still unsolved. Literal Netflix material.' },
+        { label: '1600 · corporate era begins', text: 'The <strong>East India Company</strong> is founded. It\'s a private company with its OWN ARMY. Basically if Amazon had tanks. They had permission from the queen to trade (and eventually conquer).' },
+        { label: '1607 · first colony that stuck', text: '<strong>Jamestown, Virginia</strong>. The first permanent English colony in America. Half of them starved to death in the first winter but they held on. By 1700 there were thirteen English colonies stretching down the east coast of North America.' },
+        { label: 'the dark part', text: 'From the 1640s onwards, Britain became one of the biggest players in the <strong>transatlantic slave trade</strong>. British ships transported an estimated <strong>3.1 million</strong> enslaved African people across the Atlantic. Sugar and tobacco profits from slave labour funded a lot of Britain\'s wealth. This bit is heavy, but it\'s one of the most important things to know.' }
+      ],
+      interactive: {
+        type: 'match',
+        title: 'match the year to the thing',
+        sub: 'tap one on the left, then its pair on the right. no pressure, try as many times as you want.',
+        pairs: [
+          { left: '1585', right: 'Roanoke colony disappears without trace' },
+          { left: '1600', right: 'East India Company founded' },
+          { left: '1607', right: 'Jamestown, Virginia settled' },
+          { left: '1700', right: '13 English colonies established in America' }
+        ]
+      },
+      drama: {
+        tag: 'iconic mystery',
+        prompt: 'You arrive at Roanoke in 1590 after three years away. The colony is empty. Houses stand, but no bodies, no signs of struggle. The word CROATOAN is carved into a post. What do you say to your crew?',
+        sub: "Perform it. Use your dramatic pause. This is your audition."
+      },
+      hotTake: "The East India Company wasn't a government. It was a business. But it had an army, collected taxes, and eventually ruled over 200 million people. Imagine if a supermarket chain did that. Actually don't imagine."
+    },
+    {
+      id: 'three',
+      num: '03',
+      tint: 'tint-3',
+      label: 'plot twist',
+      title: 'Britain loses America',
+      description: '1770s to 1780s · the original breakup',
+      intro: "Major plot twist incoming. Britain's richest, biggest colonies? They revolted. And won. This is how America happened.",
+      kitten: 'pepper',
+      facts: [
+        { label: 'the setup', text: 'Britain had fought expensive wars and needed cash. They started taxing the 13 American colonies heavily: stamps, tea, sugar. The colonists were FURIOUS.' },
+        { label: 'the slogan', text: '<strong>"No taxation without representation."</strong> The colonists couldn\'t vote in British parliament. So why should they pay taxes to it? Kind of fair, tbh.' },
+        { label: '1773 · the Boston Tea Party', text: 'Colonists dressed up in costume (as Mohawk warriors, which was problematic) and dumped <strong>342 chests of British tea</strong> into Boston Harbour. Total protest energy.' },
+        { label: '1776 · declaration time', text: 'On 4th July 1776, the colonies declared independence. <strong>"All men are created equal"</strong> was the big line. Though, awkward point, they did not include enslaved people or women or Indigenous people in that "all". A whole conversation.' },
+        { label: '1783 · America wins', text: 'After eight years of war, Britain loses. The USA is born. Britain keeps Canada and most of the Caribbean, but losing America is a massive blow. Britain goes "right, we\'ll build a bigger empire elsewhere."' }
+      ],
+      interactive: {
+        type: 'quickfire',
+        title: 'quick check vibes',
+        sub: 'four questions. be as wrong as you want, nobody\'s watching.',
+        questions: [
+          { q: 'What did colonists dump into Boston Harbour in 1773?', right: true, options: ['tea', 'sugar', 'gold', 'cats'], rightIndex: 0, feedback: 'Tea! 342 chests of it. A lot of tea.' },
+          { q: 'In what year did America declare independence?', right: true, options: ['1776', '1492', '1812', '1900'], rightIndex: 0, feedback: '1776. 4th July. Famously.' },
+          { q: 'Why were the colonists angry about paying taxes?', right: true, options: ['They hated paperwork', 'They couldn\'t vote in British parliament', 'The taxes funded sheep farming', 'It was literally just bad vibes'], rightIndex: 1, feedback: 'Right. "No taxation without representation." They paid taxes but had no say in parliament.' },
+          { q: 'How many of the 13 colonies became independent?', right: true, options: ['7', 'none', 'all 13', '12 but one chickened out'], rightIndex: 2, feedback: 'All 13 became the United States of America.' }
+        ]
+      },
+      drama: {
+        tag: 'audition time',
+        prompt: 'You\'re a colonist in Boston, December 1773. You\'re standing on a ship at night, dressed in a costume, about to throw someone else\'s tea into the sea. Deliver your speech to the crowd.',
+        sub: "Historical note: they dressed as Mohawk warriors, which was an act of cultural appropriation as well as protest. Historians now include this complexity."
+      },
+      hotTake: "The colonists protested about freedom while their economy depended on enslaved people. Both things were true at the same time. History is often like this. Nothing is just one way."
+    },
+    {
+      id: 'four',
+      num: '04',
+      tint: 'tint-4',
+      label: 'empire 2.0',
+      title: 'Britain goes MASSIVE',
+      description: '1800s · India, Africa, the Industrial Revolution',
+      intro: "After losing America, Britain did NOT take a break. By 1922, the British Empire was the biggest empire the world had ever seen, ruling a quarter of the planet. How?",
+      kitten: 'miso',
+      facts: [
+        { label: 'the industrial glow-up', text: 'Britain invented factories, steam trains, new ways to make textiles. This meant <strong>cheap goods + powerful ships + better weapons</strong>. They used all of this to dominate global trade and crush any resistance.' },
+        { label: 'India · the main character', text: 'The East India Company kept expanding. By 1850, they controlled <strong>most of the Indian subcontinent</strong>. In 1857 Indian soldiers and civilians rose up against company rule. The rebellion was brutally crushed. Britain then took direct control of India in 1858.' },
+        { label: '1876 · girlie got promoted', text: '<strong>Queen Victoria</strong> is declared Empress of India. Britain renames itself with imperial grandeur. Prime Minister Disraeli basically did it to flatter her. Politics and vibes, always.' },
+        { label: 'Australia · complicated start', text: 'Britain started sending <strong>convicts to Australia from 1788</strong>. British settlement displaced and killed huge numbers of Aboriginal peoples who had lived on the land for 65,000 years.' },
+        { label: '1881-1902 · Scramble for Africa', text: 'European powers literally carved up Africa between themselves at the <strong>Berlin Conference (1884)</strong>. No African leaders were invited. Britain grabbed Egypt, Kenya, Nigeria, Sudan, big parts of South Africa, and more.' },
+        { label: 'the peak', text: 'By <strong>1922</strong>, Britain ruled around <strong>458 million people</strong> and a <strong>quarter of the Earth\'s land</strong>. The saying "the sun never sets on the British Empire" existed because it was always daytime somewhere in it.' }
+      ],
+      interactive: {
+        type: 'reveal',
+        title: 'tap to reveal: how big WAS it?',
+        sub: 'tap each card to see the stat. they\'re genuinely wild.',
+        cards: [
+          { q: 'What fraction of the world\'s land did Britain rule at its peak?', a: 'About a quarter of all the land on Earth. Around 35.5 million square kilometres.', hint: 'tap to reveal' },
+          { q: 'How many people lived under British rule at the peak?', a: 'Around 458 million. That was roughly one in four people alive at the time.', hint: 'tap to reveal' },
+          { q: 'In what year did the empire reach its largest size?', a: '1922. It covered territory on every continent and islands in every ocean.', hint: 'tap to reveal' },
+          { q: 'What happened at the 1884 Berlin Conference?', a: 'European powers divided up Africa between themselves. Not a single African leader was invited. They literally drew new borders on a map.', hint: 'tap to reveal' }
+        ]
+      },
+      drama: {
+        tag: 'act it out',
+        prompt: "You're Queen Victoria. It's 1876. A letter has just arrived telling you that you are now Empress of India. How do you react, as a monarch who has never visited India, will never visit India, and rules over it entirely from afar?",
+        sub: "Monologue ideas: delight, confusion, hubris, or quiet unease. Pick your angle and commit."
+      },
+      hotTake: "Britain kept saying it was bringing civilisation to its colonies. Reality check: India built the Taj Mahal three hundred years before Britain built a single colony in India. Egypt built the pyramids four thousand years before. These were civilisations long before any British ship arrived."
+    },
+    {
+      id: 'five',
+      num: '05',
+      tint: 'tint-5',
+      label: 'the debate',
+      title: 'was it good or bad?',
+      description: 'the complicated bit · historians still argue about this',
+      intro: "Here's where it gets genuinely difficult. Historians disagree. The British Empire wasn't one thing. There were things some people call positive, but they often came with devastating costs. Let's look at both, and you get to form your own view.",
+      kitten: 'clover',
+      facts: [
+        { label: 'argued positives (with context)', text: '<strong>Railways in India</strong>: built across the country, but primarily to move British goods and troops, not to help Indians. <strong>English spread globally</strong>: now useful for international communication, but often replaced local languages. <strong>Abolition</strong>: Britain did eventually abolish the slave trade in 1807 and slavery itself in 1833, after becoming one of the biggest slave traders for 200 years.' },
+        { label: 'Bengal Famine 1943', text: 'During WW2, an estimated <strong>3 million people died of starvation</strong> in Bengal (now Bangladesh and eastern India). British wartime policies, including diverting food supplies away from Bengal, directly contributed.' },
+        { label: 'Amritsar Massacre 1919', text: 'British troops under General Dyer opened fire on a crowd of <strong>unarmed Indian civilians</strong> who had gathered for a peaceful festival in an enclosed garden. Around <strong>400 killed, 1,200+ wounded</strong>. The exits were blocked.' },
+        { label: 'stolen treasures', text: 'The <strong>Benin Bronzes</strong> (taken from Nigeria in 1897), the <strong>Koh-i-Noor diamond</strong> (taken from India), the <strong>Elgin Marbles</strong> (taken from Greece). Thousands of cultural treasures removed from colonies. Most still sit in British museums today.' },
+        { label: 'the racism built in', text: 'The whole system was justified by the racist idea that British people were superior and had a "civilising mission". This idea caused real damage for centuries and some of it is still around today.' }
+      ],
+      interactive: {
+        type: 'opinions',
+        title: 'where do you land on these?',
+        sub: 'drag each statement into a box. there are no wrong answers here. historians argue about all of this.',
+        statements: [
+          'Empires are always harmful, no exceptions.',
+          'The British Empire left some good things behind, like railways and English.',
+          'Museums should return stolen objects to their countries of origin.',
+          'Britain owes apologies and reparations to former colonies.',
+          'Statues of slave traders should be taken down.',
+          'You can\'t judge the past by modern standards.'
+        ]
+      },
+      drama: {
+        tag: 'two perspectives',
+        prompt: 'Perform two short monologues, back to back. First: a British colonial official in India in 1890, explaining why his work is beneficial. Second: an Indian person in the same year, responding to his speech. Notice how completely different the same event sounds.',
+        sub: "This is how historians work: they try to hear from everyone, especially voices that were silenced at the time."
+      },
+      hotTake: "A historian called Shashi Tharoor once said that when Britain arrived in India in 1600, India had about 23% of the world economy. By the time Britain left in 1947, it was about 3%. That's a data point worth sitting with."
+    },
+    {
+      id: 'six',
+      num: '06',
+      tint: 'tint-6',
+      label: 'the breakup',
+      title: 'How it all ended',
+      description: '1947 to today · independence, legacy, and now',
+      intro: "All empires end. Britain's was finally dismantled over a few decades after WW2. Here's how, and what it left behind.",
+      kitten: 'cloud',
+      facts: [
+        { label: 'why it ended', text: 'Two World Wars left Britain <strong>broke and exhausted</strong>. Meanwhile, people across the empire had been demanding independence for decades. After WW2, Britain could no longer afford to hold the empire together.' },
+        { label: '1947 · India and Pakistan', text: 'India\'s independence movement, led by figures like <strong>Mahatma Gandhi</strong>, finally succeeded. The empire\'s biggest and most important colony was freed. But Britain split it into two countries (India and Pakistan) on religious lines. The <strong>Partition</strong> caused horrific violence. Up to <strong>2 million people died</strong> and 15 million were displaced.' },
+        { label: 'the rest follows', text: 'Between 1947 and 1980, nearly every British colony gained independence. <strong>Ghana (1957)</strong>, <strong>Kenya (1963)</strong>, <strong>Jamaica (1962)</strong>, and many more.' },
+        { label: '1997 · Hong Kong handover', text: 'Britain returned Hong Kong to China. This is often seen as <strong>the final end</strong> of the British Empire, though Britain still governs 14 overseas territories today (like Bermuda, Gibraltar, the Falklands).' },
+        { label: 'the Commonwealth', text: 'Former colonies formed <strong>the Commonwealth of Nations</strong>, a voluntary club of <strong>56 countries</strong>. They still share some cultural and sporting ties (hello, Commonwealth Games).' },
+        { label: 'the legacy · good and bad', text: 'Britain today is shaped by its empire: migration from former colonies (the <strong>Windrush generation</strong> from 1948), the global reach of English, food (chicken tikka masala was invented in Glasgow), culture. But also: unresolved debates about <strong>stolen artefacts</strong>, <strong>statues of slave traders</strong>, <strong>reparations</strong>, and the racism baked into Britain over centuries. Still live conversations.' }
+      ],
+      interactive: {
+        type: 'match',
+        title: 'match the year to the moment',
+        sub: "these are the big ones. pair each year with what happened.",
+        pairs: [
+          { left: '1947', right: 'India and Pakistan gain independence' },
+          { left: '1948', right: 'Windrush generation begin arriving from Caribbean' },
+          { left: '1957', right: 'Ghana becomes independent' },
+          { left: '1997', right: 'Hong Kong returned to China' },
+          { left: '2020', right: 'Colston statue toppled in Bristol protests' }
+        ]
+      },
+      drama: {
+        tag: 'broadcast moment',
+        prompt: "You're a news reporter in Delhi at midnight on 15th August 1947. India has just become independent after nearly 200 years of British rule. The air is electric. You have 30 seconds to capture this moment for the world. Go.",
+        sub: "Nehru's actual speech that night included the phrase 'at the stroke of the midnight hour, while the world sleeps, India will awake to life and freedom'. Hard to beat that, but give it a go."
+      },
+      hotTake: "History is still happening. In 2020, a statue of slave trader Edward Colston was pulled down in Bristol during protests. In 2022, the Koh-i-Noor diamond debate flared up again when Queen Elizabeth II died. These conversations are yours to join."
+    }
+  ];
+
+  // -----------------------------
+  // RENDER FUNCTIONS
+  // -----------------------------
+  const app = document.getElementById('app');
+
+  function renderNavbar() {
+    return `
+    <nav class="navbar">
+      <div class="nav-title">
+        <span>Empire Era</span>
+        <span class="nav-title-accent">a low-key thing</span>
+      </div>
+      <div class="nav-links">
+        <button class="nav-btn ${state.currentView==='home'?'active':''}" onclick="nav('home')">home</button>
+        <button class="nav-btn ${state.currentView==='collection'?'active':''}" onclick="nav('collection')">kittens ${state.kittens.size > 0 ? '· '+state.kittens.size : ''}</button>
+      </div>
+    </nav>
+    <div class="vibes-wrap" style="padding: 0 8px 12px; display:flex; justify-content:flex-end;">
+      <span>vibes</span>
+      <div class="vibes-bar"><div class="vibes-fill" style="width:${state.vibes}%"></div></div>
+      <span class="vibes-label">${state.vibes}/100</span>
+    </div>`;
+  }
+
+  function renderHome() {
+    const greeting = state.visited.size === 0
+      ? "Hi! I'm Marshmallow the ragdoll. We're gonna chill with the British Empire for a bit. Tap any of the six rooms below, in any order you fancy. No one's testing you. Each room has a fact drop, a quick thing to try, and a kitten friend to meet. <span class='tiny'>take breaks whenever, come back whenever.</span>"
+      : state.visited.size < 3
+        ? `Welcome back! You've explored ${state.visited.size} so far. Pick whatever looks interesting. <span class='tiny'>zero pressure to do them in order.</span>`
+        : state.visited.size < 6
+          ? `You've got ${state.visited.size} done. Genuinely smart vibes. <span class='tiny'>keep going, or don't, your call.</span>`
+          : "You've explored all six. That's actually impressive. <span class='tiny'>feel free to dip back into any of them, the kittens don't mind.</span>";
+
+    const cards = topics.map(t => {
+      const status = state.completed.has(t.id) ? 'done' : (state.visited.has(t.id) ? 'started' : '');
+      const statusText = state.completed.has(t.id) ? 'all done ✨' : (state.visited.has(t.id) ? 'in progress' : 'untouched');
+      return `
+      <div class="topic-card ${t.tint}" onclick="openTopic('${t.id}')">
+        <div>
+          <div class="topic-num">${t.num}</div>
+          <div class="topic-title">${t.title}</div>
+          <div class="topic-desc">${t.description}</div>
+        </div>
+        <div class="topic-status">
+          <span class="status-dot ${status}"></span>
+          <span>${statusText}</span>
+        </div>
+      </div>`;
+    }).join('');
+
+    return `
+    ${renderNavbar()}
+    <div class="hero">
+      <h1>Empire Era <span>✦</span><em>(it's a lot)</em></h1>
+      <p class="hero-sub">everything you actually need to know about the British Empire for Year 8, in six bite-size rooms. the kittens help.</p>
+    </div>
+    <div class="kitten-intro">
+      <div class="kitten-svg-wrap">${kittenSVG('intro', '#FFFFFF', '#F5E6D8')}</div>
+      <div class="speech">${greeting}</div>
+    </div>
+    <div class="topic-grid">${cards}</div>
+    <div class="footer-note">go at your pace. come back whenever. ✧</div>`;
+  }
+
+  function renderTopic(id) {
+    const t = topics.find(x => x.id === id);
+    if (!t) { nav('home'); return ''; }
+
+    // mark visited
+    if (!state.visited.has(t.id)) {
+      state.visited.add(t.id);
+      bumpVibes(4);
+      saveState();
+    }
+
+    const facts = t.facts.map((f, i) => `
+      <div class="fact-card" onclick="this.classList.add('tapped'); markFactTapped('${t.id}', ${i});">
+        <div class="fact-label">${f.label}</div>
+        <div class="fact-text">${f.text}</div>
+      </div>`).join('');
+
+    const interactive = renderInteractive(t);
+
+    const kittenData = kittens[t.kitten];
+    const completed = state.completed.has(t.id);
+    const rewardBlock = `
+    <div class="kitten-reward ${completed ? '' : 'locked'}" id="reward-${t.id}">
+      <div class="kitten-reward-svg">${kittenSVG(t.kitten, kittenData.body, kittenData.tip, kittenData.eyes)}</div>
+      <div class="reward-title">meet</div>
+      <span class="reward-name">${kittenData.name}</span>
+      <div class="reward-text">${completed ? `${kittenData.desc}. she's yours now. she'll show up in your kittens tab.` : `${kittenData.desc}. do the quick interactive thing above, and she'll join your collection.`}</div>
+      ${completed ? '' : '<button class="reward-unlock-btn" disabled>locked · try the quick thing above</button>'}
+    </div>`;
+
+    return `
+    ${renderNavbar()}
+    <div class="topic-view ${t.tint}">
+      <button class="back-btn" onclick="nav('home')">← back to rooms</button>
+      <div class="topic-header">
+        <div class="topic-label">${t.label}</div>
+        <h2 class="topic-heading">${t.title}</h2>
+        <p class="topic-intro">${t.intro}</p>
+      </div>
+
+      <div class="section-label">the facts</div>
+      <div class="fact-grid">${facts}</div>
+
+      <div class="section-label">quick thing</div>
+      ${interactive}
+
+      <div class="section-label">drama moment</div>
+      <div class="drama-box">
+        <div class="drama-tag">${t.drama.tag}</div>
+        <div class="drama-prompt">${t.drama.prompt}</div>
+        <div class="drama-sub">${t.drama.sub}</div>
+      </div>
+
+      <div class="hot-take">
+        <span class="hot-take-label">hot take</span>
+        ${t.hotTake}
+      </div>
+
+      ${rewardBlock}
+
+      <button class="back-btn" onclick="nav('home')" style="margin-top: 24px;">← back to rooms</button>
+    </div>`;
+  }
+
+  function renderInteractive(t) {
+    const int = t.interactive;
+    if (int.type === 'quickfire') {
+      // Two types: true/false and multiple choice
+      if (int.questions[0].options) {
+        // Multiple choice variant
+        const items = int.questions.map((q, i) => {
+          const opts = q.options.map((o, oi) => `
+            <button class="qf-btn" data-qi="${i}" data-oi="${oi}" onclick="answerMC('${t.id}', ${i}, ${oi}, ${q.rightIndex})">${o}</button>
+          `).join('');
+          return `
+          <div class="qf-item" id="qf-${t.id}-${i}">
+            <div class="qf-question"><strong>${i+1}.</strong> ${q.q}</div>
+            <div class="qf-options">${opts}</div>
+            <div class="qf-feedback" id="fb-${t.id}-${i}">${q.feedback}</div>
+          </div>`;
+        }).join('');
+        return `
+        <div class="interactive-box">
+          <div class="interactive-title">${int.title}</div>
+          <div class="interactive-sub">${int.sub}</div>
+          ${items}
+        </div>`;
+      } else {
+        // True/false variant
+        const items = int.questions.map((q, i) => `
+          <div class="qf-item" id="qf-${t.id}-${i}">
+            <div class="qf-question"><strong>${i+1}.</strong> ${q.q}</div>
+            <div class="qf-options">
+              <button class="qf-btn" onclick="answerTF('${t.id}', ${i}, true, ${q.right})">true</button>
+              <button class="qf-btn" onclick="answerTF('${t.id}', ${i}, false, ${q.right})">false</button>
+            </div>
+            <div class="qf-feedback" id="fb-${t.id}-${i}">${q.feedback}</div>
+          </div>`).join('');
+        return `
+        <div class="interactive-box">
+          <div class="interactive-title">${int.title}</div>
+          <div class="interactive-sub">${int.sub}</div>
+          ${items}
+        </div>`;
+      }
+    }
+
+    if (int.type === 'match') {
+      const lefts = int.pairs.map((p, i) => `
+        <button class="match-item" data-side="left" data-i="${i}" onclick="matchClick('${t.id}', 'left', ${i})">${p.left}</button>
+      `).join('');
+      const rights = int.pairs.map((p, i) => `
+        <button class="match-item" data-side="right" data-i="${i}" onclick="matchClick('${t.id}', 'right', ${i})">${p.right}</button>
+      `).join('');
+      // Shuffle the right side client-side on render
+      return `
+      <div class="interactive-box">
+        <div class="interactive-title">${int.title}</div>
+        <div class="interactive-sub">${int.sub}</div>
+        <div class="match-grid" id="match-${t.id}">
+          <div class="match-col">
+            <h4>the year</h4>
+            ${lefts}
+          </div>
+          <div class="match-col" id="match-right-${t.id}">
+            <h4>the moment</h4>
+            ${rights}
+          </div>
+        </div>
+      </div>`;
+    }
+
+    if (int.type === 'reveal') {
+      const cards = int.cards.map((c, i) => `
+        <div class="reveal-card" onclick="revealCard('${t.id}', this, ${i})">
+          <div class="reveal-q">${c.q}</div>
+          <div class="reveal-hint">${c.hint}</div>
+          <div class="reveal-a">${c.a}</div>
+        </div>`).join('');
+      return `
+      <div class="interactive-box">
+        <div class="interactive-title">${int.title}</div>
+        <div class="interactive-sub">${int.sub}</div>
+        ${cards}
+      </div>`;
+    }
+
+    if (int.type === 'opinions') {
+      const chips = int.statements.map((s, i) => `
+        <button class="opinion-chip" draggable="true" id="op-${t.id}-${i}" onclick="pickOpinion('${t.id}', ${i})">${s}</button>
+      `).join('');
+      return `
+      <div class="interactive-box">
+        <div class="interactive-title">${int.title}</div>
+        <div class="interactive-sub">${int.sub}</div>
+        <div class="opinion-pool" id="pool-${t.id}">${chips}</div>
+        <div class="opinion-zone" data-zone="agree" id="zone-agree-${t.id}">
+          <span class="opinion-zone-label">agree ✓</span>
+        </div>
+        <div class="opinion-zone" data-zone="depends" id="zone-depends-${t.id}">
+          <span class="opinion-zone-label">it depends ~</span>
+        </div>
+        <div class="opinion-zone" data-zone="disagree" id="zone-disagree-${t.id}">
+          <span class="opinion-zone-label">disagree ✗</span>
+        </div>
+      </div>`;
+    }
+
+    return '';
+  }
+
+  function renderCollection() {
+    const cards = Object.entries(kittens).map(([id, k]) => {
+      const has = state.kittens.has(id);
+      return `
+      <div class="collection-card ${has ? 'has' : 'locked'}">
+        <div class="kitten-svg-wrap">${kittenSVG(id, k.body, k.tip, k.eyes)}</div>
+        <div class="collection-name">${has ? k.name : '???'}</div>
+        <div class="collection-desc">${has ? k.desc : 'meet her by exploring a room'}</div>
+      </div>`;
+    }).join('');
+
+    const count = state.kittens.size;
+    const total = Object.keys(kittens).length;
+    const msg = count === 0
+      ? "No kittens yet! Each topic room has one waiting. Do the quick interactive bit and they join your collection."
+      : count < total
+        ? `You've befriended ${count} of ${total}. They\'re all chilling here.`
+        : "ALL kittens collected. This is the elite. Pet them whenever you want.";
+
+    return `
+    ${renderNavbar()}
+    <button class="back-btn" onclick="nav('home')">← back to rooms</button>
+    <div class="topic-header" style="text-align:center">
+      <div class="topic-label">the crew</div>
+      <h2 class="topic-heading">Your kittens</h2>
+      <p class="topic-intro" style="margin: 0 auto">${msg}</p>
+    </div>
+    <div class="collection-grid">${cards}</div>`;
+  }
+
+  // -----------------------------
+  // INTERACTIVE HANDLERS
+  // -----------------------------
+  window.answerTF = function(topicId, qi, chose, correct) {
+    const item = document.getElementById(`qf-${topicId}-${qi}`);
+    const btns = item.querySelectorAll('.qf-btn');
+    btns.forEach(b => b.disabled = true);
+    btns.forEach(b => {
+      if (b.textContent === (chose ? 'true' : 'false')) {
+        b.classList.add(chose === correct ? 'right' : 'wrong');
+      }
+      if (b.textContent === (correct ? 'true' : 'false')) {
+        b.classList.add('right');
+      }
+    });
+    const fb = document.getElementById(`fb-${topicId}-${qi}`);
+    fb.classList.add('show');
+    bumpVibes(2);
+    checkCompleteInteractive(topicId);
+  };
+
+  window.answerMC = function(topicId, qi, chosen, correct) {
+    const item = document.getElementById(`qf-${topicId}-${qi}`);
+    const btns = item.querySelectorAll('.qf-btn');
+    btns.forEach(b => b.disabled = true);
+    btns.forEach(b => {
+      const oi = parseInt(b.dataset.oi);
+      if (oi === correct) b.classList.add('right');
+      else if (oi === chosen) b.classList.add('wrong');
+    });
+    const fb = document.getElementById(`fb-${topicId}-${qi}`);
+    fb.classList.add('show');
+    bumpVibes(2);
+    checkCompleteInteractive(topicId);
+  };
+
+  let matchState = {};
+  window.matchClick = function(topicId, side, i) {
+    if (!matchState[topicId]) matchState[topicId] = { left: null, right: null, done: new Set() };
+    const ms = matchState[topicId];
+    if (ms.done.has(i) && side === 'left') return;
+    if (ms.done.has(i) && side === 'right') return;
+
+    // store selection
+    ms[side] = i;
+
+    // mark selected visually
+    const btn = document.querySelector(`#match-${topicId} [data-side="${side}"][data-i="${i}"]`);
+    if (btn) {
+      // clear previous selection on this side
+      document.querySelectorAll(`#match-${topicId} [data-side="${side}"]`).forEach(b => {
+        if (!b.classList.contains('matched')) b.classList.remove('selected');
+      });
+      btn.classList.add('selected');
+    }
+
+    // if both sides picked, check match
+    if (ms.left !== null && ms.right !== null) {
+      if (ms.left === ms.right) {
+        // match!
+        const L = document.querySelector(`#match-${topicId} [data-side="left"][data-i="${ms.left}"]`);
+        const R = document.querySelector(`#match-${topicId} [data-side="right"][data-i="${ms.right}"]`);
+        if (L) { L.classList.remove('selected'); L.classList.add('matched'); }
+        if (R) { R.classList.remove('selected'); R.classList.add('matched'); }
+        ms.done.add(ms.left);
+        bumpVibes(2);
+        const topicData = topics.find(x => x.id === topicId);
+        const total = topicData.interactive.pairs.length;
+        if (ms.done.size >= total) {
+          markInteractiveComplete(topicId);
+        }
+      } else {
+        // not a match, brief wait then clear
+        setTimeout(() => {
+          document.querySelectorAll(`#match-${topicId} .match-item.selected`).forEach(b => b.classList.remove('selected'));
+        }, 500);
+      }
+      ms.left = null;
+      ms.right = null;
+    }
+  };
+
+  window.revealCard = function(topicId, el, i) {
+    if (!el.classList.contains('open')) {
+      el.classList.add('open');
+      bumpVibes(2);
+      if (!matchState[topicId]) matchState[topicId] = { opened: new Set() };
+      if (!matchState[topicId].opened) matchState[topicId].opened = new Set();
+      matchState[topicId].opened.add(i);
+      const topicData = topics.find(x => x.id === topicId);
+      const total = topicData.interactive.cards.length;
+      if (matchState[topicId].opened.size >= total) {
+        markInteractiveComplete(topicId);
+      }
+    }
+  };
+
+  window.pickOpinion = function(topicId, i) {
+    // Cycle: pool -> agree -> depends -> disagree -> pool
+    const btn = document.getElementById(`op-${topicId}-${i}`);
+    const pool = document.getElementById(`pool-${topicId}`);
+    const agree = document.getElementById(`zone-agree-${topicId}`);
+    const depends = document.getElementById(`zone-depends-${topicId}`);
+    const disagree = document.getElementById(`zone-disagree-${topicId}`);
+    const parent = btn.parentElement;
+    let next;
+    if (parent === pool) next = agree;
+    else if (parent === agree) next = depends;
+    else if (parent === depends) next = disagree;
+    else if (parent === disagree) next = pool;
+    if (next) {
+      next.appendChild(btn);
+      bumpVibes(1);
+    }
+    // Mark complete once at least 3 have been moved
+    const topicData = topics.find(x => x.id === topicId);
+    const total = topicData.interactive.statements.length;
+    let moved = 0;
+    for (let j = 0; j < total; j++) {
+      const chip = document.getElementById(`op-${topicId}-${j}`);
+      if (chip && chip.parentElement !== pool) moved++;
+    }
+    if (moved >= 3) {
+      markInteractiveComplete(topicId);
+    }
+  };
+
+  function checkCompleteInteractive(topicId) {
+    const t = topics.find(x => x.id === topicId);
+    if (t.interactive.type === 'quickfire') {
+      const items = document.querySelectorAll(`#app .qf-item[id^="qf-${topicId}-"]`);
+      let answered = 0;
+      items.forEach(it => {
+        if (it.querySelector('.qf-feedback.show')) answered++;
+      });
+      if (answered >= items.length) {
+        markInteractiveComplete(topicId);
+      }
+    }
+  }
+
+  function markInteractiveComplete(topicId) {
+    if (state.completed.has(topicId)) return;
+    state.completed.add(topicId);
+    const t = topics.find(x => x.id === topicId);
+    const kittenId = t.kitten;
+    if (!state.kittens.has(kittenId)) {
+      state.kittens.add(kittenId);
+      bumpVibes(10);
+      showCelebration(kittenId);
+      updateRewardBlock(topicId);
+      saveState();
+    }
+  }
+
+  function updateRewardBlock(topicId) {
+    const t = topics.find(x => x.id === topicId);
+    const rewardEl = document.getElementById(`reward-${topicId}`);
+    if (!rewardEl) return;
+    const kittenData = kittens[t.kitten];
+    rewardEl.classList.remove('locked');
+    const textEl = rewardEl.querySelector('.reward-text');
+    if (textEl) textEl.textContent = `${kittenData.desc}. she's yours now. she'll show up in your kittens tab.`;
+    const btn = rewardEl.querySelector('.reward-unlock-btn');
+    if (btn) btn.remove();
+  }
+
+  function showCelebration(kittenId) {
+    const k = kittens[kittenId];
+    const overlay = document.getElementById('celebrate');
+    document.getElementById('celebrateKitten').innerHTML = kittenSVG(kittenId+'_cel', k.body, k.tip, k.eyes);
+    document.getElementById('celebrateName').textContent = k.name;
+    document.getElementById('celebrateText').textContent = `${k.desc}. she's now in your collection. no pressure, but if you keep going, there are more.`;
+    overlay.classList.add('show');
+    launchConfetti();
+  }
+
+  window.closeCelebrate = function() {
+    document.getElementById('celebrate').classList.remove('show');
+  };
+
+  function launchConfetti() {
+    const colors = ['#FFD6E2', '#E2D1F2', '#D4F1DF', '#E8C547', '#F4A8C0', '#FFF6EA'];
+    for (let i = 0; i < 50; i++) {
+      const c = document.createElement('div');
+      c.className = 'confetti';
+      c.style.left = Math.random() * 100 + '%';
+      c.style.background = colors[Math.floor(Math.random() * colors.length)];
+      c.style.animationDuration = (2 + Math.random() * 2) + 's';
+      c.style.animationDelay = (Math.random() * 0.8) + 's';
+      c.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+      document.body.appendChild(c);
+      setTimeout(() => c.remove(), 5000);
+    }
+  }
+
+  window.markFactTapped = function(topicId, idx) {
+    // minor vibes bump first time a fact is tapped
+    const key = `fact-${topicId}-${idx}`;
+    if (!matchState[key]) {
+      matchState[key] = true;
+      bumpVibes(1);
+    }
+  };
+
+  // -----------------------------
+  // NAV
+  // -----------------------------
+  window.nav = function(view) {
+    state.currentView = view;
+    if (view === 'home') {
+      app.innerHTML = renderHome();
+    } else if (view === 'collection') {
+      app.innerHTML = renderCollection();
+    } else if (view.startsWith('topic-')) {
+      const id = view.replace('topic-', '');
+      app.innerHTML = renderTopic(id);
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  window.openTopic = function(id) {
+    nav('topic-' + id);
+  };
+
+  // -----------------------------
+  // COMPANION TIPS
+  // -----------------------------
+  const tips = [
+    "tap any room, in any order. there's no test at the end, promise.",
+    "if something feels heavy, it's ok to skip it and come back later.",
+    "each room has a quick interactive thing. doing it unlocks a kitten.",
+    "drama prompts are optional, but genuinely fun if you're into it.",
+    "hot takes are meant to make you think. agree, disagree, whatever.",
+    "your progress saves automatically. come back whenever."
+  ];
+  let tipIndex = 0;
+
+  window.toggleTip = function() {
+    const tip = document.getElementById('tip');
+    if (tip.classList.contains('show')) {
+      hideTip();
+    } else {
+      tipIndex = (tipIndex + 1) % tips.length;
+      document.getElementById('tipText').textContent = tips[tipIndex];
+      tip.classList.add('show');
+    }
+  };
+
+  window.hideTip = function() {
+    document.getElementById('tip').classList.remove('show');
+  };
+
+  // -----------------------------
+  // SPARKLES BG
+  // -----------------------------
+  function makeSparkles() {
+    const el = document.getElementById('sparkles');
+    const sparks = ['✦', '✧', '⋆', '✨', '♡'];
+    for (let i = 0; i < 18; i++) {
+      const s = document.createElement('span');
+      s.textContent = sparks[Math.floor(Math.random() * sparks.length)];
+      s.style.left = Math.random() * 100 + 'vw';
+      s.style.top = Math.random() * 100 + 'vh';
+      s.style.animationDelay = (Math.random() * 4) + 's';
+      s.style.color = ['#F4A8C0', '#A07CC4', '#E8C547', '#5FAE86'][Math.floor(Math.random()*4)];
+      el.appendChild(s);
+    }
+  }
+
+  // -----------------------------
+  // INIT
+  // -----------------------------
+  (async function init() {
+    await loadState();
+    makeSparkles();
+    nav('home');
+    // show an intro tip on first visit
+    setTimeout(() => {
+      if (state.visited.size === 0) {
+        document.getElementById('tip').classList.add('show');
+      }
+    }, 1200);
+  })();
+</script>
+
+</body>
+</html>
